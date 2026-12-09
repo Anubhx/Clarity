@@ -2,6 +2,8 @@
 
 > Ask anything. Know everything. Cite the source.
 
+![Clarity Interactive Demo](docs/demo.gif)
+
 A RAG-powered design research assistant that lets product designers and PMs query, synthesise, and find gaps across their document library — PRDs, research notes, competitive analyses, and design briefs — using natural language, with every answer cited back to the source.
 
 ## ✨ Features
