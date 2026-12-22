@@ -3,16 +3,15 @@
  * GET /api/documents
  */
 
-import { NextRequest, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 import { getServerSupabase } from "@/lib/supabase";
+import { requireUser } from "@/lib/require-user";
 
-export async function GET(request: NextRequest): Promise<NextResponse> {
+export async function GET(): Promise<NextResponse> {
+  const { userId, denied } = await requireUser();
+  if (denied) return denied;
+
   try {
-    const userId = request.nextUrl.searchParams.get("userId");
-    if (!userId) {
-      return NextResponse.json({ error: "userId required" }, { status: 400 });
-    }
-
     const supabase = getServerSupabase();
     const { data, error } = await supabase
       .from("documents")

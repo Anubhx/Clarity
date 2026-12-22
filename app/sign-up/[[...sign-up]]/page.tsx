@@ -4,33 +4,9 @@ export default function SignUpPage() {
   return (
     <div className="auth-page">
       <div className="auth-left">
-        <div className="auth-bg-circles">
-          <div className="auth-bg-circle" style={{ width: 400, height: 400, background: "var(--color-blue)", top: -100, left: -100 }} />
-          <div className="auth-bg-circle" style={{ width: 300, height: 300, background: "var(--color-amber)", bottom: 50, right: -80 }} />
-        </div>
-        <div>
-          <div className="auth-logo">
-            <div className="auth-logo-mark">✦</div>
-            <span className="auth-logo-text">Clarity</span>
-          </div>
-          <div className="auth-tagline">
-            Research smarter.<br />
-            Design with <em>confidence.</em>
-          </div>
-          <p className="auth-subtitle">
-            Join designers and PMs who use Clarity to query documents, uncover gaps and present findings with confidence.
-          </p>
-        </div>
-        <div className="auth-testimonial">
-          <p>&ldquo;Clarity found a contradiction between our PRD and research notes that we&rsquo;d missed for three sprints. It saved our launch.&rdquo;</p>
-          <div className="auth-testimonial-author">
-            <div className="auth-testimonial-avatar">SR</div>
-            <div>
-              <div className="auth-testimonial-name">Sneha Rao</div>
-              <div className="auth-testimonial-role">Senior Product Designer, Razorpay</div>
-            </div>
-          </div>
-        </div>
+        <span className="logo-text">Clarity</span>
+        <p className="auth-tagline">Answers from your own documents, with sources.</p>
+        <p className="auth-subtitle">For designers and PMs who need to point at the page a claim came from.</p>
       </div>
       <div className="auth-right">
         <SignUp

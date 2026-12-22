@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Sparkles } from "lucide-react";
+import { CornerDownRight } from "lucide-react";
 
 interface SuggestedQuestionsProps {
   suggestions: string[];
@@ -53,7 +53,7 @@ export function SuggestedQuestions({ suggestions, onSelect }: SuggestedQuestions
             e.currentTarget.style.borderColor = "#E0DFD9";
           }}
         >
-          <Sparkles size={12} strokeWidth={2} style={{ flexShrink: 0 }} />
+          <CornerDownRight size={12} strokeWidth={2} style={{ flexShrink: 0 }} />
           {question}
         </motion.button>
       ))}

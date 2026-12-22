@@ -10,7 +10,7 @@ import {
   FileText,
   CheckCircle,
   Loader2,
-  Sparkles,
+  FileSearch,
   Trash2,
 } from "lucide-react";
 import Header from "@/components/layout/Header";
@@ -37,7 +37,7 @@ export default function DocumentsPage() {
   // Fetch documents on mount
   useEffect(() => {
     if (!user?.id) return;
-    fetch(`/api/documents?userId=${user.id}`)
+    fetch("/api/documents")
       .then((r) => r.json())
       .then((data) => setDocuments(data.documents || []))
       .catch(console.error);
@@ -69,7 +69,6 @@ export default function DocumentsPage() {
         const formData = new FormData();
         formData.append("file", file);
         formData.append("type", detectDocType(file.name));
-        formData.append("userId", user.id);
 
         // Add placeholder doc
         const tempId = `temp-${Date.now()}`;
@@ -215,7 +214,7 @@ export default function DocumentsPage() {
             }}
           >
             <div style={{ display: "flex", gap: 10, alignItems: "flex-start" }}>
-              <Sparkles
+              <FileSearch
                 size={16}
                 strokeWidth={2}
                 style={{ color: "var(--color-blue)", marginTop: 1, flexShrink: 0 }}

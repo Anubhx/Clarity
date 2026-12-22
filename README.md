@@ -1,8 +1,25 @@
+<p align="center"><img src="public/logo.svg" alt="" width="80" height="80"></p>
+
 # Clarity — Design Research Assistant
 
 > Ask anything. Know everything. Cite the source.
 
-![Clarity Interactive Demo](docs/demo.gif)
+## Demo
+
+Recorded on a local build with sample data. Sign-in and AI responses are stand-ins, so no real account or document appears.
+
+### Landing page: three documents feeding one cited answer
+
+![Landing page: three documents feeding one cited answer](docs/media/clarity-home.gif)
+
+[4K video](docs/media/clarity-home-4k.mp4)
+
+### Asking a question and getting a cited answer
+
+![Asking a question and getting a cited answer](docs/media/clarity-chat.gif)
+
+[4K video](docs/media/clarity-chat-4k.mp4)
+
 
 A RAG-powered design research assistant that lets product designers and PMs query, synthesise, and find gaps across their document library — PRDs, research notes, competitive analyses, and design briefs — using natural language, with every answer cited back to the source.
 
