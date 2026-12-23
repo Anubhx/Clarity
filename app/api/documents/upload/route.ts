@@ -10,24 +10,22 @@ import { chunkDocument } from "@/lib/chunker";
 import { generateEmbedding } from "@/lib/embeddings";
 import { upsertChunks } from "@/lib/vector-store";
 import { getServerSupabase } from "@/lib/supabase";
+import { requireUser } from "@/lib/require-user";
 import type { DocType } from "@/types/document.types";
 import { MAX_FILE_SIZE_BYTES, SUPPORTED_EXTENSIONS } from "@/config/constants";
 
 export async function POST(request: NextRequest): Promise<NextResponse> {
-  console.log("[Upload] Route called");
+  const { userId, denied } = await requireUser();
+  if (denied) return denied;
+
   try {
     const formData = await request.formData();
     const file = formData.get("file") as File | null;
     console.log("[Upload] FormData received, file:", file?.name);
     const docType = (formData.get("type") as DocType) || "other";
-    const userId = formData.get("userId") as string;
 
     if (!file) {
       return NextResponse.json({ error: "No file provided" }, { status: 400 });
-    }
-
-    if (!userId) {
-      return NextResponse.json({ error: "User ID required" }, { status: 401 });
     }
 
     // Validate file size

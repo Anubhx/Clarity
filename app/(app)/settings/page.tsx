@@ -15,6 +15,9 @@ import {
   ArrowRightLeft,
   Loader2,
   AlertTriangle,
+  Folder,
+  NotebookText,
+  PenTool,
 } from "lucide-react";
 import Header from "@/components/layout/Header";
 import { useSettingsStore, type AIProvider } from "@/store/settings.store";
@@ -406,9 +409,9 @@ function IntegrationsTab() {
     }
   };
 
-  const ServiceIcon = ({ emoji }: { emoji: string }) => (
-    <div style={{ width: 36, height: 36, borderRadius: "var(--r-md)", background: "var(--color-surface)", border: "1px solid var(--color-border)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 18 }}>
-      {emoji}
+  const ServiceIcon = ({ icon: Icon }: { icon: typeof Info }) => (
+    <div style={{ width: 36, height: 36, borderRadius: "var(--r-md)", background: "var(--color-surface)", border: "1px solid var(--color-border)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+      <Icon size={18} strokeWidth={1.75} />
     </div>
   );
 
@@ -422,7 +425,7 @@ function IntegrationsTab() {
 
         <div className="settings-row">
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            <ServiceIcon emoji="📁" />
+            <ServiceIcon icon={Folder} />
             <div>
               <div className="settings-label">Google Drive</div>
               <div className="settings-desc">Import documents from your Drive folders</div>
@@ -435,7 +438,7 @@ function IntegrationsTab() {
 
         <div className="settings-row">
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            <ServiceIcon emoji="📝" />
+            <ServiceIcon icon={NotebookText} />
             <div>
               <div className="settings-label">Notion</div>
               <div className="settings-desc">Sync pages and databases from Notion</div>
@@ -446,7 +449,7 @@ function IntegrationsTab() {
 
         <div className="settings-row">
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            <ServiceIcon emoji="🎨" />
+            <ServiceIcon icon={PenTool} />
             <div>
               <div className="settings-label">Figma</div>
               <div className="settings-desc">Import design specs and annotations</div>

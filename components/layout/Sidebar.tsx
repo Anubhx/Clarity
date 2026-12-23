@@ -8,7 +8,6 @@ import {
   FileText,
   LayoutList,
   Settings,
-  Sparkles,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useDocumentsStore } from "@/store/documents.store";
@@ -40,12 +39,8 @@ export default function Sidebar() {
       <aside className={`sidebar ${isOpen ? "open" : ""}`}>
         {/* Logo */}
         <Link href="/chat" className="logo-wrap" onClick={close}>
-          <div className="logo-mark">
-            <Sparkles size={18} color="#fff" strokeWidth={2} />
-          </div>
-          <span className="logo-text">
-            Clar<span>ity</span>
-          </span>
+          <img src="/logo.svg" alt="" width={28} height={28} />
+          <span className="logo-text">Clarity</span>
         </Link>
 
         {/* Navigation */}

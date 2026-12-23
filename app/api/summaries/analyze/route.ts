@@ -6,6 +6,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSupabase } from "@/lib/supabase";
 import { callLLM } from "@/lib/llm";
+import { requireUser } from "@/lib/require-user";
 import { getDocumentChunks } from "@/lib/vector-store";
 
 const SYSTEM_PROMPT = `Analyze this product document and return ONLY a valid JSON object.
@@ -23,6 +24,9 @@ Return exactly this structure:
 If a field has no content return an empty array. Never return null.`;
 
 export async function POST(request: NextRequest): Promise<NextResponse> {
+  const { userId, denied } = await requireUser();
+  if (denied) return denied;
+
   try {
     const body = await request.json();
     const { document_id, documentId, force_refresh } = body;
@@ -39,6 +43,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       .from("documents")
       .select("id, name, health_data")
       .eq("id", docId)
+      .eq("user_id", userId)
       .single();
 
     if (docErr || !doc) {

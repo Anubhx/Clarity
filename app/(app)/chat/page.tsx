@@ -9,7 +9,7 @@ import {
   AlertTriangle,
   CircleDashed,
   LayoutList,
-  Sparkles,
+  MessageSquare,
   Loader2,
   Bookmark,
   CheckCircle,
@@ -105,7 +105,7 @@ function MessageBubble({ message }: { message: Message }) {
 }
 
 const SUGGESTED_QUESTIONS = [
-  { text: "What are the key pain points in the onboarding experience?", icon: Sparkles },
+  { text: "What are the key pain points in the onboarding experience?", icon: MessageSquare },
   { text: "Show all contradictions across documents", icon: AlertTriangle },
   { text: "What's missing from the PRD?", icon: CircleDashed },
 ];
@@ -198,7 +198,7 @@ export default function ChatPage() {
       });
     } catch (error) {
       const errMsg = error instanceof Error ? error.message : "Network error";
-      updateLastMessage(`⚠️ ${errMsg}`);
+      updateLastMessage(`${errMsg}`);
       setAgentStatus({
         state: "error",
         agent: "retrieval",
@@ -288,48 +288,13 @@ export default function ChatPage() {
           {showEmptyState ? (
             <div className="empty-state">
               <div className="empty-icon">
-                <Sparkles size={28} strokeWidth={1.5} />
+                <MessageSquare size={28} strokeWidth={1.5} />
               </div>
               <h2>Ask anything about your documents</h2>
               <p>
                 Upload PRDs, research notes, competitive analyses or connect
                 Google Drive to start asking questions with cited answers.
               </p>
-              <div className="empty-features">
-                <div className="empty-feature">
-                  <Bookmark
-                    size={24}
-                    strokeWidth={1.75}
-                    style={{ color: "var(--color-blue)" }}
-                  />
-                  <div className="empty-feature-title">Cited answers</div>
-                  <div className="empty-feature-desc">
-                    Every answer links to the exact source
-                  </div>
-                </div>
-                <div className="empty-feature">
-                  <AlertTriangle
-                    size={24}
-                    strokeWidth={1.75}
-                    style={{ color: "var(--color-coral)" }}
-                  />
-                  <div className="empty-feature-title">Contradiction finder</div>
-                  <div className="empty-feature-desc">
-                    Spot conflicts across all your docs
-                  </div>
-                </div>
-                <div className="empty-feature">
-                  <CircleDashed
-                    size={24}
-                    strokeWidth={1.75}
-                    style={{ color: "var(--color-amber-dark)" }}
-                  />
-                  <div className="empty-feature-title">Gap finder</div>
-                  <div className="empty-feature-desc">
-                    Find what&rsquo;s missing before it matters
-                  </div>
-                </div>
-              </div>
             </div>
           ) : (
             messages.map((msg, idx) => (

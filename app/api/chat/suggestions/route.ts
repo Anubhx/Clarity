@@ -5,8 +5,12 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { callLLM } from "@/lib/llm";
+import { requireUser } from "@/lib/require-user";
 
 export async function POST(request: NextRequest): Promise<NextResponse> {
+  const { denied } = await requireUser();
+  if (denied) return denied;
+
   try {
     const { lastAnswer, provider, byokKey } = await request.json();
 

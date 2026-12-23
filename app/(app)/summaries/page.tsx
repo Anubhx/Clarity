@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import {
   LayoutList,
   RefreshCw,
-  Sparkles,
+  ListChecks,
   Loader2,
   ChevronDown,
 } from "lucide-react";
@@ -196,7 +196,7 @@ export default function SummariesPage() {
             <p>Upload documents first to see health scores</p>
             <div style={{ marginTop: 24 }}>
               <Link href="/documents" className="btn btn-primary">
-                <Sparkles size={14} strokeWidth={2} />
+                <ListChecks size={14} strokeWidth={2} />
                 Upload documents
               </Link>
             </div>
